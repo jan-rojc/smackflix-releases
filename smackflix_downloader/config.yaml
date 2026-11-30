@@ -1,0 +1,30 @@
+# Home Assistant app manifest. The release copies it to smackflix-releases
+# with the release's version; "dev" here is never published.
+name: Smackflix Downloader
+version: "0.6.0-dev2"
+slug: smackflix_downloader
+description: Downloads Smackflix movies and series into the home library, even while every PC is off
+url: https://github.com/jan-rojc/smackflix-releases
+arch:
+  - aarch64
+  - amd64
+image: ghcr.io/jan-rojc/smackflix-downloader
+# tini in the image stops it cleanly, so progress is saved.
+init: false
+startup: application
+boot: auto
+# Torrent peers and the DHT need the network as it is.
+host_network: true
+# Hands the sign-in to the Smackflix Assistant integration.
+hassio_api: true
+discovery:
+  - smackflix
+map:
+  - type: media
+    read_only: false
+options:
+  library_folder: /media/drive/Smackflix
+  name: Home server
+schema:
+  library_folder: str
+  name: str

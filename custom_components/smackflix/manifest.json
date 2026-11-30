@@ -1,0 +1,12 @@
+{
+  "domain": "smackflix",
+  "name": "Smackflix Assistant",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/jan-rojc/smackflix-releases",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/jan-rojc/smackflix-releases/issues",
+  "requirements": [],
+  "version": "0.6.0-dev2"
+}
