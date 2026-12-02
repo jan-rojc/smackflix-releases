@@ -1,0 +1,47 @@
+send_command:
+  fields:
+    command:
+      required: true
+      selector:
+        select:
+          translation_key: command
+          options:
+            - skip_or_next
+            - play_next
+            - play_current
+            - play_previous
+            - play_series
+            - play_movie
+            - pause
+            - resume
+            - stop
+            - skip_intro
+            - seek_back
+            - seek_forward
+            - set_volume
+            - volume_up
+            - volume_down
+            - mute
+            - next_subtitle_track
+            - next_audio_track
+            - sleep
+            - shut_down
+            - auto_sleep_on
+            - auto_sleep_off
+            - switch_displays
+    pc:
+      selector:
+        device:
+          filter:
+            - integration: smackflix
+              model: PC
+    name:
+      example: The Office
+      selector:
+        text:
+    value:
+      selector:
+        number:
+          min: 0
+          max: 600
+          mode: box

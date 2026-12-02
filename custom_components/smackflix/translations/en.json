@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "device_code": {
+        "title": "Sign in to Smackflix",
+        "description": "Open {url} on your phone or PC and enter the code **{code}**. Pick the Google account you use in Smackflix, then press Submit."
+      },
+      "hassio_confirm": {
+        "title": "Smackflix",
+        "description": "The Smackflix Downloader app is signed in as {email}. Set up the Smackflix Assistant with the same account?"
+      }
+    },
+    "error": {
+      "not_entered": "The code was not entered yet. Enter it, then press Submit again.",
+      "sign_in_failed": "The sign-in was declined or the code expired. Here is a new code."
+    },
+    "abort": {
+      "already_configured": "This Smackflix account is already set up.",
+      "cannot_connect": "Could not reach Google.",
+      "device_sign_in_unavailable": "Sign-in without a browser is not set up in this version.",
+      "invalid_discovery": "The Downloader sent an incomplete sign-in.",
+      "reauth_successful": "Signed in again.",
+      "wrong_account": "Sign in with the Google account this entry uses."
+    }
+  },
+  "entity": {
+    "switch": {
+      "auto_sleep": {
+        "name": "Auto sleep"
+      }
+    },
+    "button": {
+      "skip_or_next": {
+        "name": "Skip or next"
+      }
+    },
+    "event": {
+      "smackflix": {
+        "name": "Smackflix",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "episode_started": "Episode started",
+              "episode_finished": "Episode finished",
+              "about_to_sleep": "About to sleep",
+              "download_finished": "Download finished"
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Default PC",
+        "description": "Commands from automations go to the PC that is playing. When none is, they go to the default PC, and if it does not answer, commands that start something go to another PC that is on.",
+        "data": {
+          "default_pc": "Default PC"
+        }
+      }
+    },
+    "abort": {
+      "one_pc": "There is only one Smackflix PC, so every command goes to it.",
+      "not_loaded": "The Smackflix Assistant is not running. Reload it, then try again."
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "Send command",
+      "description": "Sends a command to a Smackflix PC: the one you pick, or else the PC playing, else the default PC.",
+      "fields": {
+        "command": {
+          "name": "Command",
+          "description": "What the PC does."
+        },
+        "pc": {
+          "name": "PC",
+          "description": "Leave empty to let Smackflix pick the PC."
+        },
+        "name": {
+          "name": "Series or movie",
+          "description": "For Play series and Play movie: its name in the library."
+        },
+        "value": {
+          "name": "Value",
+          "description": "For Set volume: 0 to 100. For Back and Forward: seconds, 10 when empty."
+        }
+      }
+    }
+  },
+  "selector": {
+    "command": {
+      "options": {
+        "skip_or_next": "Skip or next (skips the intro, else plays the next episode)",
+        "play_next": "Play next episode",
+        "play_current": "Play current episode",
+        "play_previous": "Play previous episode",
+        "play_series": "Play series",
+        "play_movie": "Play movie",
+        "pause": "Pause",
+        "resume": "Resume",
+        "stop": "Stop (closes VLC)",
+        "skip_intro": "Skip intro",
+        "seek_back": "Back",
+        "seek_forward": "Forward",
+        "set_volume": "Set volume",
+        "volume_up": "Volume up",
+        "volume_down": "Volume down",
+        "mute": "Mute or unmute",
+        "next_subtitle_track": "Next subtitle track",
+        "next_audio_track": "Next audio track",
+        "sleep": "Sleep PC",
+        "shut_down": "Shut down PC",
+        "auto_sleep_on": "Turn auto sleep on",
+        "auto_sleep_off": "Turn auto sleep off",
+        "switch_displays": "Switch displays"
+      }
+    }
+  }
+}
