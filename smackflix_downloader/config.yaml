@@ -1,7 +1,7 @@
 # Home Assistant app manifest. The release copies it to smackflix-releases
 # with the release's version; "dev" here is never published.
 name: Smackflix Downloader
-version: "0.6.0"
+version: "0.6.1"
 slug: smackflix_downloader
 description: Downloads Smackflix movies and series into the home library, even while every PC is off
 url: https://github.com/jan-rojc/smackflix-releases
