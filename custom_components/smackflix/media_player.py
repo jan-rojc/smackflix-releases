@@ -114,7 +114,7 @@ class SmackflixPlayer(SmackflixEntity, MediaPlayerEntity):
 
     @property
     def volume_level(self) -> float | None:
-        # Smackflix's 100% is VLC's normal volume; louder is left to the phone.
+        # PCs on older code go to 200%.
         volume = self._state.get("volume_percent")
         return min(1.0, volume / 100) if isinstance(volume, (int, float)) else None
 

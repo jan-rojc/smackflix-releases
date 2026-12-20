@@ -103,7 +103,7 @@
         "play_movie": "Play movie",
         "pause": "Pause",
         "resume": "Resume",
-        "stop": "Stop (closes VLC)",
+        "stop": "Stop (closes the player)",
         "skip_intro": "Skip intro",
         "seek_back": "Back",
         "seek_forward": "Forward",
