@@ -315,7 +315,10 @@ class SmackflixHub:
         cached = self._posters.get((agent_id, key))
         if cached is not None:
             return cached
-        value = await self.client.get(f"agents/{agent_id}/posters/{key}")
+        value = await self.client.get(f"posters/{key}")
+        if not isinstance(value, str):
+            # PCs on older code keep their own.
+            value = await self.client.get(f"agents/{agent_id}/posters/{key}")
         if not isinstance(value, str):
             return None
         image = base64.b64decode(value)
