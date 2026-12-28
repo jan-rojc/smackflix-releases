@@ -41,6 +41,7 @@ PC_WITH_VLC = "pc_with_vlc"
 PC_IN_USE = "pc_in_use"
 # The Send command action: which PCs may take it, the PC's command, its data.
 COMMANDS: dict[str, tuple[str, str, dict[str, Any]]] = {
+    "smart_button": (ANY_PC_ON, "smart_button", {}),
     "skip_or_next": (ANY_PC_ON, "skip_or_next", {}),
     "play_next": (ANY_PC_ON, "play", {"target": "next"}),
     "play_current": (ANY_PC_ON, "play", {"target": "current"}),

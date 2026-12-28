@@ -33,6 +33,9 @@
       "skip_or_next": {
         "name": "Skip or next"
       },
+      "smart_button": {
+        "name": "Smart button"
+      },
       "sleep": {
         "name": "Sleep"
       }
@@ -95,6 +98,7 @@
   "selector": {
     "command": {
       "options": {
+        "smart_button": "Smart button (skips the intro, plays the next episode near the end, else pauses or resumes)",
         "skip_or_next": "Skip or next (skips the intro, else plays the next episode)",
         "play_next": "Play next episode",
         "play_current": "Play current episode",

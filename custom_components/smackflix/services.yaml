@@ -6,6 +6,7 @@ send_command:
         select:
           translation_key: command
           options:
+            - smart_button
             - skip_or_next
             - play_next
             - play_current

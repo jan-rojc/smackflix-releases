@@ -1,7 +1,8 @@
 """
-Each PC's buttons, for remotes and dashboards: Skip or next skips the
-intro while it plays, otherwise starts the next episode; Sleep puts the PC
-to sleep.
+Each PC's buttons, for remotes and dashboards: Smart button skips the intro
+while it plays, plays the next episode near the end and otherwise pauses or
+resumes; Skip or next skips the intro, otherwise starts the next episode;
+Sleep puts the PC to sleep.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SmackflixConfigEntry, as
         hass,
         hub,
         entry.entry_id,
-        lambda device: [] if device.downloader else [SkipOrNextButton(hub, device), SleepButton(hub, device)],
+        lambda device: [] if device.downloader else [SmartButton(hub, device), SkipOrNextButton(hub, device), SleepButton(hub, device)],
         async_add_entities,
         entry.async_on_unload,
     )
@@ -37,6 +38,18 @@ class SkipOrNextButton(SmackflixEntity, ButtonEntity):
 
     async def async_press(self) -> None:
         await self.hub.send("skip_or_next", self.device.agent_id)
+
+
+class SmartButton(SmackflixEntity, ButtonEntity):
+    _attr_translation_key = "smart_button"
+    _attr_icon = "mdi:play-pause"
+
+    def __init__(self, hub: SmackflixHub, device: Device) -> None:
+        super().__init__(hub, device)
+        self._attr_unique_id = f"{device.agent_id}_smart_button"
+
+    async def async_press(self) -> None:
+        await self.hub.send("smart_button", self.device.agent_id)
 
 
 class SleepButton(SmackflixEntity, ButtonEntity):
